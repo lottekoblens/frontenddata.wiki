@@ -30,6 +30,18 @@ circle {
 
 Vandaag hebben we uitleg gehad over d3 en zijn we hiermee aan de slag gegaan. Ik heb de [tutorial](https://www.sgratzl.com/d3tutorial/) van Samuel Gratzl bekeken en ben dit in Visual Studio Code gaan zetten. Toen ben ik het daarin werkend proberen te krijgen. 
 
-Toen het werkte ben ik de data gaan inladen die ik wilde gebruiken, namelijk de data van Last.fm die ik bij functional programming ook heb gebruikt. Ik ben de juiste properties gaan selecteren en het lukte om de data binnen te halen. Maar de scale was nog niet goed. Zoals te zien op de foto hieronder. 
+Toen het werkte ben ik de data gaan inladen die ik wilde gebruiken, namelijk de data van Last.fm die ik bij functional programming ook heb gebruikt. Ik ben de juiste properties gaan selecteren en het lukte om de data binnen te halen. Maar de scale was nog niet goed. Zoals te zien op de foto hieronder. De waardes waren groter dan de scale. 
 
-![Screenshot scale]('./screenshot-scale.png')
+![Screenshot scale wrong](https://github.com/lottekoblens/frontenddata/blob/master/screenshot-scale.png)
+
+De code die ik gebruikte voor de xscale staat hieronder. Hiermee kreeg ik dus een scale die niet groot genoeg was. Hij stopte bij 900.000.
+```js
+  xscale.domain([0, d3.max(new_data.tracks.track.map(d => d.listeners))]) 
+```
+
+Robert heeft toen geholpen om dit goed te krijgen. Dit was de oplossing:
+```js
+  xscale.domain([0, d3.max(new_data.tracks.track.map(d => +d.listeners))]) 
+```
+
+Door de + voor d.listeners te plaatsen, worden de values van listeners gereturnd. Hierdoor kunnen deze values weer in de map worden gebruikt.
