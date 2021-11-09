@@ -45,3 +45,11 @@ Robert heeft toen geholpen om dit goed te krijgen. Dit was de oplossing:
 ```
 
 Door de + voor d.listeners te plaatsen, worden de values van listeners gereturnd. Hierdoor kunnen deze values weer in de map worden gebruikt.
+
+Verder heb ik er samen met Sam voor gezorgd dat de data in de visualisatie wordt gesorteerd van meeste listeners naar minste listeners. Dit is gelukt met onderstaande code:
+
+```js
+new_data.tracks.track.sort(function (a,b){
+    return b.listeners - a.listeners;
+  })
+```
