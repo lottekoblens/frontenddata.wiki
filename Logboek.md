@@ -53,3 +53,7 @@ new_data.tracks.track.sort(function (a,b){
     return b.listeners - a.listeners;
   })
 ```
+
+### Dag 3
+
+Vandaag ben ik de hele dag bezig geweest om mijn filter functie werkend te krijgen. Ik wilde dat de x-as zou veranderen. In plaats van dat het aantal listeners wordt weergeven, wil ik dat er dan de duration van een nummer wordt weergegeven. 
