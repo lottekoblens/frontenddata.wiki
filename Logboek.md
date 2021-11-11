@@ -93,3 +93,5 @@ Daar ben ik mee aan de slag gegaan. Ik wilde dat mijn bars een voor een weergege
   rect.select('title').text((d) => d.nameSong);
 }
 ```
+
+https://observablehq.com/@d3/easing-animations
