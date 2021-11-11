@@ -72,3 +72,24 @@ d3.select('#filter-us-only').on('change', function() {
 
 });
 ```
+
+### Dag 4
+
+Vandaag kregen we uitleg over transitions en hoe je je visualisatie daar beter mee kan maken.
+
+Daar ben ik mee aan de slag gegaan. Ik wilde dat mijn bars een voor een weergegeven zou worden, dus dat ben ik gaan proberen. Ik kwam erachter dat je dit kon bereiken met een delay. Met onderstaande code is het gelukt.
+
+```js
+  rect
+    .attr('height', yscale.bandwidth())
+    .attr('y', (d) => yscale(d.nameSong))
+    // transition for bar chart
+    .transition()
+    .duration(750)
+    // added delay so that every bar comes after the one above
+    .delay((d, i) => { return i * 150; })
+    .attr('width', (d) => xscale(d.listeners));
+
+  rect.select('title').text((d) => d.nameSong);
+}
+```
