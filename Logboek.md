@@ -95,3 +95,24 @@ Daar ben ik mee aan de slag gegaan. Ik wilde dat mijn bars een voor een weergege
 ```
 
 https://observablehq.com/@d3/easing-animations
+
+### Dag 5
+
+Ik ben vandaag bezig geweest met m'n filter verbeteren en dus ook te gaan refactoren. Ik had twee functies die eigenlijk hetzelfde deden, maar alleen voor een andere checkbox een andere property op de x-as liet zien. Dit ben ik gaan aanpassen en ben ik in 1 functie gaan doen.
+
+```js
+d3.selectAll('#filter').on('change', function () {
+  // This will be triggered when the user selects or unselects the checkbox
+  const checked = d3.select(this).property('checked');
+  if (checked === true) {
+    if(d3.select(this).node().value === 'duration') {
+    getDuration(filteredData)
+    }
+    if (d3.select(this).node().value === 'listeners') {
+      update(filteredData)
+    }
+  } else {
+    update(filteredData)
+  }
+});
+```
