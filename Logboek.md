@@ -116,3 +116,5 @@ d3.selectAll('#filter').on('change', function () {
   }
 });
 ```
+
+Verder ben ik me gaan verdiepen in de hover. Dus als je met je muis over een bar heen hovert, dan wil ik dat er bepaalde informatie getoond gaat worden. Dit vond ik best lastig en is me daarom nog niet gelukt.
