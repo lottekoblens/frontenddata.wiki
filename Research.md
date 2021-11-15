@@ -6,6 +6,4 @@ SVG staat voor Scalable Vector Graphics en is erg handig om te gebruiken. Elk on
 
 ## Bronnen:
 * W3 schools. (z.d.). SVG Tutorial. Geraadpleegd op 8 november 2021, van https://www.w3schools.com/graphics/svg_intro.asp
-* https://observablehq.com/@d3/d3-scalelinear
-* https://stackoverflow.com/questions/16348717/how-to-get-maximum-value-from-an-array-of-objects-to-use-in-d3-scale-linear-do/16349551
-* https://www.d3indepth.com/scales/
+* D3 in Depth. (2021, 12 mei). Scale functions. Geraadpleegd op 9 november 2021, van https://www.d3indepth.com/scales/
