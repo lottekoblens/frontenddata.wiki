@@ -122,3 +122,126 @@ Verder ben ik me gaan verdiepen in de hover. Dus als je met je muis over een bar
 ## Week 2
 
 ### Dag 1
+
+Vandaag is het me gelukt om een tooltip te gebruiken zodat de informatie over de bar wordt weergegeven. Ik heb hierbij mijn de functie voor de filter ook aangepast. Ik heb daarbij namelijk gebruik gemaakt van een variabele selection. Deze variabele kon ik dan namelijk gebruiken voor de tooltip. 
+
+```js
+const update = filteredData => {
+  filteredData.sort(function (a, b) {
+    return b.listeners - a.listeners;
+  })
+
+  //update the scales
+  xscale.domain([0, d3.max(filteredData.map(d => +d.listeners))])
+  // with + you return the values of listeners, so it can be used in the map()
+  yscale.domain(filteredData.map((d) => d.nameSong));
+
+  //render the axis
+  g_xaxis.transition().duration(800).call(xaxis);
+  g_yaxis.transition().duration(800).call(yaxis);
+
+
+  // render the chart with new data
+  const rect = g.selectAll('rect').data(filteredData, (d) => d.nameSong).join(
+    // entering new elements
+    (enter) => {
+      const rect_enter = enter.append('rect').attr('x', 0);
+      rect_enter.append('title');
+      return rect_enter;
+    },
+    // update
+    (update) => update,
+    // exit to delete the elements that have no data
+    (exit) => exit.remove()
+  )
+  .on('mouseover', onMouseOver)
+  .on('mousemove', onMouseOver)
+  .on('mouseout', onMouseOut);
+
+  rect
+    .attr('height', yscale.bandwidth())
+    .attr('y', (d) => yscale(d.nameSong))
+    .transition()
+    .duration(800)
+    .attr('width', (d) => xscale(d.listeners))
+
+  rect.select('title').text((d) => d.nameSong);
+
+}
+
+
+// function to show duration of a song on xscale
+const getDuration = data => {
+  filteredData.sort(function (a, b) {
+    return b.duration - a.duration;
+  })
+
+  xscale.domain([0, d3.max(data.map(d => +d.duration))])
+  yscale.domain(data.map((d) => d.nameSong));
+
+  g_xaxis.transition().duration(800).call(xaxis);
+  g_yaxis.transition().duration(800).call(yaxis);
+
+  const rect = g.selectAll('rect').data(data, (d) => d.nameSong).join(
+    (enter) => {
+      const rect_enter = enter.append('rect').attr('x', 0);
+      rect_enter.append('title');
+      return rect_enter;
+    },
+    (update) => update,
+    (exit) => exit.remove()
+  )  
+  .on('mouseover', onMouseOver)
+  .on('mousemove', onMouseOver)
+  .on('mouseout', onMouseOut);
+
+  rect
+    .attr('height', yscale.bandwidth())
+    .attr('y', (d) => yscale(d.nameSong))
+    .transition()
+    .duration(800)
+    .attr('width', (d) => xscale(d.duration))
+
+  rect.select('title').text((d) => d.nameSong)
+}
+
+function onMouseOver(d, data) {
+  // d is the data of the mouse
+  const xPosition = d.clientX
+  const yPosition = d.clientY
+
+  let toolTipValue
+    toolTipValue = data[selection]
+  d3.select(this).attr('class', 'highlight')
+  d3.select('#tooltip').classed('hidden', false)
+  d3.select('#tooltip')
+    .style('left', xPosition + 'px')
+    .style('top', yPosition + 'px')
+  d3.select('#value').text(toolTipValue)
+  d3.select('#name').text(data.nameSong)
+}
+
+function onMouseOut(d, i) {
+  d3.select(this).attr('class', 'bar')
+  d3.select('#tooltip').classed('hidden', true)
+}
+
+let selection = 'listeners'
+d3.selectAll('#filter').on('change', function () {
+	const checked = d3.select(this).property('checked')
+	if (checked === true) {
+		if (d3.select(this).node().value === 'listeners') {
+			selection = 'listeners'
+      update(filteredData)
+		}
+		if (d3.select(this).node().value === 'duration') {
+			selection = 'duration'
+      getDuration(filteredData)
+      console.log(filteredData)
+		}
+	} else {
+		update(filteredData)
+	}
+})
+
+```
