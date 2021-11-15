@@ -121,4 +121,4 @@ Verder ben ik me gaan verdiepen in de hover. Dus als je met je muis over een bar
 
 ## Week 2
 
-### Dag 3
+### Dag 1
