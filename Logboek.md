@@ -245,3 +245,68 @@ d3.selectAll('#filter').on('change', function () {
 })
 
 ```
+
+Hierna wilde ik mijn code gaan refactoren. Ik wilde de functies update() en getDuration() gaan samenvoegen, omdat ze hetzelfde deden alleen voor andere properties. Hiervoor ben ik voor advies naar Robert gegaan. Hij legde me uit dat ik met een if,else-statements kon gaan werken. Dat ben ik gaan doen. Ik ben toen tot onderstaande code gekomen.
+
+```js
+const update = (filteredData, type) => {
+  filteredData.sort(function (a, b) {
+    if(type === 'listeners'){
+    return b.listeners - a.listeners;
+    } if (type === 'duration') {
+      return b.duration - a.duration;
+    }
+  })
+
+  //update the scales
+  xscale.domain([0, d3.max(filteredData.map(d => {
+    if (type === 'listeners') {
+      return +d.listeners;
+    } else {
+      return +d.duration;
+    }
+  }))])
+
+  // with + you return the values of listeners, so it can be used in the map()
+  yscale.domain(filteredData.map((d) => d.nameSong));
+
+  //render the axis
+  g_xaxis.transition().duration(800).call(xaxis);
+  g_yaxis.transition().duration(800).call(yaxis);
+
+
+  // render the chart with new data
+  const rect = g.selectAll('rect').data(filteredData, (d) => d.nameSong).join(
+    // entering new elements
+    (enter) => {
+      const rect_enter = enter.append('rect').attr('x', 0);
+      rect_enter.append('title');
+      return rect_enter;
+    },
+    // update
+    (update) => update,
+    // exit to delete the elements that have no data
+    (exit) => exit.remove()
+  )
+    .on('mouseover', onMouseOver)
+    .on('mousemove', onMouseOver)
+    .on('mouseout', onMouseOut);
+
+  if (type === 'listeners') {
+    rect
+      .attr('height', yscale.bandwidth())
+      .transition()
+      .duration(800)
+      .attr('y', (d) => yscale(d.nameSong))
+      .attr('width', (d) => xscale(d.listeners))
+  } else {
+    rect.attr('height', yscale.bandwidth())
+      .transition()
+      .duration(800)
+      .attr('y', (d) => yscale(d.nameSong))
+      .attr('width', (d) => xscale(d.duration))
+  }
+}
+```
+
+Daarna kreeg ik de tip van Jort om met switch statements te gaan werken, in plaats van if,else-statements. Dit ben ik toen gaan proberen.
