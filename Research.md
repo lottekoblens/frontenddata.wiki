@@ -6,7 +6,17 @@ SVG staat voor Scalable Vector Graphics en is erg handig om te gebruiken. Elk on
 
 ### Scales
 
+Schaalfuncties zijn JavaScript-functies die:
+- een invoer nodig hebben (meestal een getal, datum of categorie) en
+een waarde teruggeven (zoals een coördinaat, een kleur, een lengte of een straal)
+- Ze worden meestal gebruikt om gegevenswaarden om te zetten (of in kaart te brengen) in visuele variabelen (zoals positie, lengte en kleur).
 
+Zo'n scale kan je zo maken:
+```js
+let myScale = d3.scaleLinear()
+  .domain([0, 10])
+  .range([0, 600]);
+```
 
 ## Bronnen:
 * W3 schools. (z.d.). SVG Tutorial. Geraadpleegd op 8 november 2021, van https://www.w3schools.com/graphics/svg_intro.asp
