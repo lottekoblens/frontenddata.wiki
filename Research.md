@@ -17,6 +17,12 @@ let myScale = d3.scaleLinear()
   .domain([0, 10])
   .range([0, 600]);
 ```
+D3 creëert een functie die een invoer tussen 0 en 10 (het domein) accepteert en toewijst aan uitvoer tussen 0 en 600 (het bereik).
+
+Overigens kan je ook een scale creëren die kijkt naar wat is de grootste waarde van de data en neem dan die grootste waarde als laatste punt van de scale. Zoals hieronder te zien in het voorbeeld.
+```js
+xscale.domain([0, d3.max(filteredData.map(d => +d.listeners))])
+```
 
 ## Bronnen:
 * W3 schools. (z.d.). SVG Tutorial. Geraadpleegd op 8 november 2021, van https://www.w3schools.com/graphics/svg_intro.asp
