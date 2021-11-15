@@ -24,6 +24,14 @@ Overigens kan je ook een scale creëren die kijkt naar wat is de grootste waarde
 xscale.domain([0, d3.max(filteredData.map(d => +d.listeners))])
 ```
 
+### Update(), enter() en exit()
+
+De enter() functie moet een element toevoegen aan elk element van de enter selectie.
+Dus bijvoorbeeld aan een cirkel.
+De update() functie is optioneel en daarmee kan je bestaande elementen bijwerken.
+De exit() functie is optioneel en verwerkt HTML en SVG-elementen die moeten worden verwijderd. Hiermee haal je dus elementen weg waar op dat moment geen data voor beschikbaar is.
+
 ## Bronnen:
 * W3 schools. (z.d.). SVG Tutorial. Geraadpleegd op 8 november 2021, van https://www.w3schools.com/graphics/svg_intro.asp
 * D3 in Depth. (2021, 12 mei). Scale functions. Geraadpleegd op 9 november 2021, van https://www.d3indepth.com/scales/
+* D3 in Depth. (2021a, mei 12). Enter, exit and update. Geraadpleegd op 9 november 2021, van https://www.d3indepth.com/enterexit/
