@@ -39,7 +39,7 @@ d3.select('#filter-us-only').on('change', function() {
 });
 ```
 
-Toen dit werkte, ben ik gaan proberen om dus de x-as te kunnen veranderen wanneer er een andere checkbox wordt gecheckt. Ik heb hierbij gezegt dat er bij de checkbox van de duration de functie getDuration() wordt aangeroepen. En voor de checkbox listeners wordt de functie update() aangeroepen. In die functies geef ik een andere property mee aan de xscale. 
+Toen dit werkte, ben ik gaan proberen om dus de x-as te kunnen veranderen wanneer er een andere checkbox wordt gecheckt. Ik heb hierbij gezegd dat er bij de checkbox van de duration de functie getDuration() wordt aangeroepen. En voor de checkbox listeners wordt de functie update() aangeroepen. In die functies geef ik een andere property mee aan de x-as. 
 
 ```js
 d3.selectAll('#filter').on('change', function () {
@@ -58,7 +58,7 @@ d3.selectAll('#filter').on('change', function () {
 });
 ``` 
 
-Ik was hier nog niet helemaal tevreden mee, omdat ik twee functies had geschreven die eigenlijk hetzelfde deden, maar dit alleen deden voor een andere property. Dit wilde ik gaan verbeteren, dus ben ik daar 1 functie van gaan maken. Ik maak gebruik van if,else-statements om de juiste properties op de xscale te plaatsen. Als de checkbox van listeners is gechecked, dan geef ik in het filter een type van listeners mee. In mijn if-else, statements gebruik ik dan dit type om de juiste data te gebruiken en te tonen op de xscale. 
+Ik was hier nog niet helemaal tevreden mee, omdat ik twee functies had geschreven die eigenlijk hetzelfde deden, maar dit alleen deden voor een andere property. Dit wilde ik gaan verbeteren, dus ben ik daar 1 functie van gaan maken. Ik maak gebruik van if,else-statements om de juiste properties op de x-as te plaatsen. Als de checkbox van listeners is gecheckt, dan geef ik in het filter een type van listeners mee. In mijn if-else, statements gebruik ik dan dit type om de juiste data te gebruiken en te tonen op de x-as. 
 
 ```js
 const update = (filteredData, type) => {
