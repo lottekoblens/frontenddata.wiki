@@ -100,10 +100,6 @@ const update = (filteredData, type) => {
     // exit to delete the elements that have no data
     (exit) => exit.remove()
   )
-  // on mouseouver, mousemove, mouseout the function will be called
-    .on('mouseover', onMouseOver)
-    .on('mousemove', onMouseOver)
-    .on('mouseout', onMouseOut);
 
     // set the height and width of the rectangles and added a transition
   rect
@@ -124,3 +120,7 @@ const update = (filteredData, type) => {
   }
 }
 ```
+
+### Tooltip
+
+Ik wilde ook nog een tooltip. Dus wanneer je hovert over een bar, dat er dan informatie over die bar getoond wordt. Dus welk nummer het is en dan bijvoorbeeld de duration van een nummer.
