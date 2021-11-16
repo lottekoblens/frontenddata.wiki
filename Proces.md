@@ -17,3 +17,22 @@ Robert heeft toen geholpen om dit goed te krijgen. Dit was de oplossing:
 ```
 
 Door de + voor d.listeners te plaatsen, worden de values van listeners gereturnd. Hierdoor kunnen deze values weer in de map worden gebruikt.
+
+### Filter
+
+Hierna ben ik bezig geweest om mijn filter functie werkend te krijgen. Ik wilde dat de x-as zou veranderen. In plaats van dat het aantal listeners wordt weergeven, wil ik dat er dan de duration van een nummer wordt weergegeven. Ik heb eerst een ander filter gemaakt om te kijken hoe je kan filteren. Dat heb ik met onderstaande code voor elkaar gekregen. Ik heb hierbij gedaan dat wanneer de checkbox gechecked is, dat dan alleen nog het nummer 'Creep' weergegeven moet worden.
+
+```js
+d3.select('#filter-us-only').on('change', function() {
+  console.log(data)
+  // This will be triggered when the user selects or unselects the checkbox
+  const checked = d3.select(this).property('checked');
+  if (checked === true) {
+    const filtered_data = data.filter((d) => d.name === 'Creep');
+    update(filtered_data);
+  } else {
+    update(data);
+  }
+
+});
+```
