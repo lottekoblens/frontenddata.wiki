@@ -58,6 +58,8 @@ d3.selectAll('#filter').on('change', function () {
 });
 ``` 
 
+### Refactor
+
 Ik was hier nog niet helemaal tevreden mee, omdat ik twee functies had geschreven die eigenlijk hetzelfde deden, maar dit alleen deden voor een andere property. Dit wilde ik gaan verbeteren, dus ben ik daar 1 functie van gaan maken. Ik maak gebruik van if,else-statements om de juiste properties op de x-as te plaatsen. Als de checkbox van listeners is gecheckt, dan geef ik in het filter een type van listeners mee. In mijn if-else, statements gebruik ik dan dit type om de juiste data te gebruiken en te tonen op de x-as. 
 
 ```js
