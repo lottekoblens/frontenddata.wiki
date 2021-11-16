@@ -38,3 +38,87 @@ d3.select('#filter-us-only').on('change', function() {
 
 });
 ```
+
+Toen dit werkte, ben ik gaan proberen om dus de x-as te kunnen veranderen wanneer er een andere checkbox wordt gecheckt. Ik heb hierbij gezegt dat er bij de checkbox van de duration de functie getDuration() wordt aangeroepen. En voor de checkbox listeners wordt de functie update() aangeroepen. In die functies geef ik een andere property mee aan de xscale. 
+
+```js
+d3.selectAll('#filter').on('change', function () {
+  // This will be triggered when the user selects or unselects the checkbox
+  const checked = d3.select(this).property('checked');
+  if (checked === true) {
+    if(d3.select(this).node().value === 'duration') {
+    getDuration(filteredData)
+    }
+    if (d3.select(this).node().value === 'listeners') {
+      update(filteredData)
+    }
+  } else {
+    update(filteredData)
+  }
+});
+``` 
+
+Ik was hier nog niet helemaal tevreden mee, omdat ik twee functies had geschreven die eigenlijk hetzelfde deden, maar dit alleen deden voor een andere property. Dit wilde ik gaan verbeteren, dus ben ik daar 1 functie van gaan maken. Ik maak gebruik van if,else-statements om de juiste properties op de xscale te plaatsen. Als de checkbox van listeners is gechecked, dan geef ik in het filter een type van listeners mee. In mijn if-else, statements gebruik ik dan dit type om de juiste data te gebruiken en te tonen op de xscale. 
+
+```js
+const update = (filteredData, type) => {
+  sortData(filteredData, type);
+
+  //update the scales
+  xscale.domain([0, d3.max(filteredData.map(d => {
+    // with the if else, the right data will be show on the xscale
+    // when type is listeners, the listeners will be show on the xscale
+    if (type === 'listeners') {
+      return +d.listeners;
+    } else {
+      return +d.duration;
+    }
+  }))])
+
+  // with + you return the values of listeners, so it can be used in the map()
+  yscale.domain(filteredData.map((d) => d.nameSong));
+  // on the yscale the name of the song will be displayed
+
+  // render the axis
+  // when the axis are rendered there is a transition that takes 800 milliseconds
+  g_xaxis.transition().duration(800).call(xaxis);
+  g_yaxis.transition().duration(800).call(yaxis);
+
+
+  // render the chart with new data
+  const rect = g.selectAll('rect').data(filteredData, (d) => d.nameSong).join(
+    // entering new elements
+    (enter) => {
+      const rect_enter = enter.append('rect').attr('x', 0);
+      rect_enter.append('title');
+      return rect_enter;
+    },
+    // update the data
+    (update) => update,
+    // exit to delete the elements that have no data
+    (exit) => exit.remove()
+  )
+  // on mouseouver, mousemove, mouseout the function will be called
+    .on('mouseover', onMouseOver)
+    .on('mousemove', onMouseOver)
+    .on('mouseout', onMouseOut);
+
+    // set the height and width of the rectangles and added a transition
+  rect
+    .attr('height', yscale.bandwidth())
+    .transition()
+    .duration(800)
+    .attr('y', (d) => yscale(d.nameSong))
+
+  // when type is listeners the listeners will be displayed on the xscale
+  if (type === 'listeners') {
+    rect
+      .attr('width', (d) => xscale(d.listeners))
+  } 
+  // otherwise the duration will be displayed on the xscale
+  else {
+    rect
+      .attr('width', (d) => xscale(d.duration))
+  }
+}
+```
