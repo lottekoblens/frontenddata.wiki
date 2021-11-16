@@ -123,4 +123,73 @@ const update = (filteredData, type) => {
 
 ### Tooltip
 
-Ik wilde ook nog een tooltip. Dus wanneer je hovert over een bar, dat er dan informatie over die bar getoond wordt. Dus welk nummer het is en dan bijvoorbeeld de duration van een nummer.
+Ik wilde ook nog een tooltip. Dus wanneer je hovert over een bar, dat er dan informatie over die bar getoond wordt. Dus welk nummer het is en dan bijvoorbeeld de duration van een nummer. Daarvoor heb ik dus gebruik gemaakt van een tooltip, zoals in onderstaande code te zien is. Ik werk hierbij met een mouseOver, mouseMove en mouseOut. Dus wanneer je met je muis over een bar heen gaat dan worden die functies die daarbij horen aangeroepen. In de onMouseOver fucntie maak ik dan een tooltip aan waarmee ik de class van de tooltip verander van tooltip.hidden naar tooltip.highlight. Hiermee wordt de tooltip dan zichtbaar gemaakt. Dit gebeurt op de plaats waar de muis zich bevindt. Tevens wordt met de positie van de muis ook de juiste data getoond van de bar waar de muis zich op bevindt. Wanneer de muis weer van de bar af gaat, dan wordt de functie onMouseOut() aangeroepen. Hiermee wordt de class van de tooltip weer verandert naar tooltip.hidden zodat de tooltip niet meer zichtbaar is.
+
+```js
+const rect = g.selectAll('rect').data(filteredData, (d) => d.nameSong).join(
+    // entering new elements
+    (enter) => {
+      const rect_enter = enter.append('rect').attr('x', 0);
+      rect_enter.append('title');
+      return rect_enter;
+    },
+    // update the data
+    (update) => update,
+    // exit to delete the elements that have no data
+    (exit) => exit.remove()
+  )
+  // on mouseouver, mousemove, mouseout the function will be called
+    .on('mouseover', onMouseOver)
+    .on('mousemove', onMouseOver)
+    .on('mouseout', onMouseOut);
+
+    // set the height and width of the rectangles and added a transition
+  rect
+    .attr('height', yscale.bandwidth())
+    .transition()
+    .duration(800)
+    .attr('y', (d) => yscale(d.nameSong))
+
+  // when type is listeners the listeners will be displayed on the xscale
+  if (type === 'listeners') {
+    rect
+      .attr('width', (d) => xscale(d.listeners))
+  } 
+  // otherwise the duration will be displayed on the xscale
+  else {
+    rect
+      .attr('width', (d) => xscale(d.duration))
+  }
+}
+
+const onMouseOver = (d, data) => {
+  // d is the data of the mouse
+  // clientX and clientY are the position of the mouse
+  const xPosition = d.clientX
+  const yPosition = d.clientY
+
+
+  let toolTipValue
+  // set toolTipValue to the selection
+  toolTipValue = data[selection]
+  // class is set to highlight
+  d3.select(d.target).attr('class', 'highlight')
+  // class hidden is set to false, so the class is not used
+  d3.select('#tooltip').classed('hidden', false)
+  d3.select('#tooltip')
+    .style('left', xPosition + 'px')
+    .style('top', yPosition + 'px')
+  // set text for tooltip 
+  d3.select('#name').text('Het nummer ' + data.nameSong)
+  if (selection === 'listeners') {
+    d3.select('#value').text('heeft ' + toolTipValue + ' luisteraars.')
+  } else {
+    d3.select('#value').text('duurt: ' + toolTipValue + ' seconden.')
+  }
+}
+
+function onMouseOut() {
+  d3.select(this).attr('class', 'bar')
+  d3.select('#tooltip').classed('hidden', true)
+}
+```
