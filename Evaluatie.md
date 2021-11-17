@@ -1,6 +1,6 @@
 ## Evaluatie
 
-Het ben tevreden met het resultaat wat ik heb behaald bij dit vak, Frontend data. Ik heb een bar chart werkend gekregen met de data van de API van Last.fm en heb hierbij een filter kunnen maken, die ook goed werkt. Daarbij is het me ook gelukt om gebruik te maken van een tooltip. Dit was wel een grote uitdaging maar is toch gelukt. 
+Ik ben tevreden met het resultaat wat ik heb behaald bij dit vak, Frontend data. Ik heb een bar chart werkend gekregen met de data van de API van Last.fm en heb hierbij een filter kunnen maken, die ook goed werkt. Daarbij is het me ook gelukt om gebruik te maken van een tooltip. Dit was wel een grote uitdaging maar is toch gelukt. 
 
 Ik vond dit vak wel lastig, voornamelijk omdat er weinig documentatie is over D3.js. Ik vond het moeilijk om de juiste informatie te vinden over de dingen die ik wilde gebruiken. Daarom was ik bij dit vak sneller geneigd om om hulp te vragen. Wat op zichzelf niet erg is, maar soms vind ik dat wel lastig omdat ik het graag zelf voor elkaar wil krijgen maar dat dan niet lukt. Daarom bestond dit vak voor mij ook weer uit ups en downs. De ene dag ging het echt behoorlijk goed en maakte ik goede stappen, maar de andere dag kreeg ik een bepaald ding niet voor elkaar en bleef ik daar lang mee bezig. 
 
