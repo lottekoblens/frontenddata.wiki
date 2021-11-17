@@ -528,3 +528,10 @@ d3.selectAll('#filter').on('change', function () {
   }
 })
 ```
+
+### Peer review
+
+Ik heb feedback gekregen op dit project:
+
+- Deel je update functie op. Er staan nu nog meerdere functies in de update functies. Probeer dit in aparte functies te zetten.
+- Breid je research uit. Ik heb nog niet alles gedocumenteerd van mijn research, dit moet ik wel doen.
