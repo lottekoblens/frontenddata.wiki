@@ -45,7 +45,13 @@ Een transition kan ook een delay hebben, hiermee kan je bijvoorbeeld de ene bar 
 .delay(function(d, i) { return i / n * duration; })
 ```
 
+### Join
+
+Data join stelt ons in staat om elementen, HTML en SVG elementen, in te voegen, te wijzigen en te verwijderen op basis van de dataset in het bestaande HTML-document. Standaard komt elk item in de dataset overeen met een element in het document. Als de dataset verandert, kan het bijbehorende element ook gemakkelijk worden gemanipuleerd. Data join zorgt voor een nauwe relatie tussen de data en de grafische elementen van het document. Bij join kan je gebruik maken van enter, update en exit.
+
 ## Bronnen:
 * W3 schools. (z.d.). SVG Tutorial. Geraadpleegd op 8 november 2021, van https://www.w3schools.com/graphics/svg_intro.asp
 * D3 in Depth. (2021, 12 mei). Scale functions. Geraadpleegd op 9 november 2021, van https://www.d3indepth.com/scales/
 * D3 in Depth. (2021a, mei 12). Enter, exit and update. Geraadpleegd op 9 november 2021, van https://www.d3indepth.com/enterexit/
+* D3 wiki. (z.d.). Transitions - D3 wiki. Geraadpleegd op 12 november 2021, van https://d3-wiki.readthedocs.io/zh_CN/master/Transitions/
+* tutorialspoint. (z.d.). D3.js - Data Join. Geraadpleegd op 10 november 2021, van https://www.tutorialspoint.com/d3js/d3js_data_join.htm
