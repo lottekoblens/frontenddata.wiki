@@ -31,6 +31,14 @@ Dus bijvoorbeeld aan een cirkel.
 De update() functie is optioneel en daarmee kan je bestaande elementen bijwerken.
 De exit() functie is optioneel en verwerkt HTML en SVG-elementen die moeten worden verwijderd. Hiermee haal je dus elementen weg waar op dat moment geen data voor beschikbaar is.
 
+### Transition
+
+Een transition is een speciaal type selectie waarbij de operators over een bepaalde tijd (bijvoorbeeld 1 seconde) worden toegepast in plaats van onmiddellijk. Een transition kan je bijvoorbeeld op een rectangle of een cirkel zetten.
+Een transition kan ook een delay hebben, hiermee kan je bijvoorbeeld de ene bar na de andere bar pas tevoorschijn laten komen. Dit kan met onderstaande code.
+```js
+.delay(function(d, i) { return i / n * duration; })
+```
+
 ## Bronnen:
 * W3 schools. (z.d.). SVG Tutorial. Geraadpleegd op 8 november 2021, van https://www.w3schools.com/graphics/svg_intro.asp
 * D3 in Depth. (2021, 12 mei). Scale functions. Geraadpleegd op 9 november 2021, van https://www.d3indepth.com/scales/
