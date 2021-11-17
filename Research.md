@@ -34,6 +34,12 @@ De exit() functie is optioneel en verwerkt HTML en SVG-elementen die moeten word
 ### Transition
 
 Een transition is een speciaal type selectie waarbij de operators over een bepaalde tijd (bijvoorbeeld 1 seconde) worden toegepast in plaats van onmiddellijk. Een transition kan je bijvoorbeeld op een rectangle of een cirkel zetten.
+
+De tijd dat de transition duurt geef je aan met duration. 
+```js
+rect.transition().duration(800)
+```
+
 Een transition kan ook een delay hebben, hiermee kan je bijvoorbeeld de ene bar na de andere bar pas tevoorschijn laten komen. Dit kan met onderstaande code.
 ```js
 .delay(function(d, i) { return i / n * duration; })
