@@ -6,4 +6,4 @@ Ik vond dit vak wel lastig, voornamelijk omdat er weinig documentatie is over D3
 
 Gelukkig heb ik wel weer goed kunnen samenwerken met Sam. We kunnen elkaar goed helpen als we ergens niet uitkomen en vaak helpt het al om je probleem aan iemand anders uit te leggen. Soms begrijp ik dan ineens veel beter wat ik kan doen om het op te lossen dan wanneer ik ergens alleen maar zelf mee bezig blijf. Dit heeft mij dus weer goed geholpen. 
 
-Overigens begin ik het nog steeds wel steeds leuker te vinden om te programmeren. Al helemaal nu ik iets heb gemaakt wat er ook daadwerkelijk goed uitziet en waar een gebruik mee kan interacteren. Ik ben tevreden met mijn eindresultaat en dat vind ik al erg belangrijk.
+Overigens begin ik het nog steeds wel steeds leuker te vinden om te programmeren. Al helemaal nu ik iets heb gemaakt wat er ook daadwerkelijk goed uitziet en waar een gebruiker mee kan interacteren. Ik ben tevreden met mijn eindresultaat en dat vind ik al erg belangrijk.
