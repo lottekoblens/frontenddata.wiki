@@ -2,9 +2,9 @@
 
 ### Dag 1
 
-Vandaag ben ik gaan kijken naar hoe een svg in elkaar zit en wat je hier allemaal mee kan. Ik ben een cirkel gaan maken. Met CSS heb ik vervolgens de kleur van de cirkel verandert met een animatie. 
+Vandaag ben ik gaan kijken naar hoe een svg in elkaar zit en wat je hier allemaal mee kan. Hiervoor heb ik een tutorial gebruikt van W3 schools. Ik ben een cirkel gaan maken. Met CSS heb ik vervolgens de kleur van de cirkel verandert met een animatie. 
 
-Bron: https://www.w3schools.com/graphics/svg_intro.asp
+Bron: W3 schools. (z.d.-b). SVG Tutorial. Geraadpleegd op 9 november 2021, van https://www.w3schools.com/graphics/svg_intro.asp
 
 ``` html
 <svg width="100" height="100">
