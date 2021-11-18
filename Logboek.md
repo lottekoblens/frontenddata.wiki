@@ -540,4 +540,4 @@ Ik heb feedback gekregen op dit project:
 
 Ik ben vandaag mijn peer review gaan verwerken. Ik heb mijn research verder uitgebreid en heb mijn update functie opgedeeld. De update functie is opgesplitst in twee functies: updateXscale() en updateRect(). De functie updateXscale() update dus de x-as. Dus hij zet of de data van de duur van een nummer op de x-as of de data van het aantal luisteraars van een nummer. De functie updateRect() geeft de juiste data mee aan bars. En roept ook de onMouseOver en onMouseOut functies aan waardoor de tooltip zichtbaar wordt wanneer de muis over een bar heen hovert.
 
-Verder heb ben ik nog bezig geweest met de documentatie en het meer compleet maken van mijn wiki.
+Verder ben ik nog bezig geweest met de documentatie en het meer compleet maken van mijn wiki.
