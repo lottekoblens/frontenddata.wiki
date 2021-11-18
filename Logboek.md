@@ -535,3 +535,7 @@ Ik heb feedback gekregen op dit project:
 
 - Deel je update functie op. Er staan nu nog meerdere functies in de update functies. Probeer dit in aparte functies te zetten.
 - Breid je research uit. Ik heb nog niet alles gedocumenteerd van mijn research, dit moet ik wel doen.
+
+### Dag 3
+
+Ik ben vandaag mijn peer review gaan verwerken. Ik heb mijn research verder uitgebreid en heb mijn update functie opgedeeld. De update functie is opgesplitst in twee functies: updateXscale() en updateRect(). De functie updateXscale() update dus de x-as. Dus hij zet of de data van de duur van een nummer op de x-as of de data van het aantal luisteraars van een nummer. 
