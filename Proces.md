@@ -196,6 +196,8 @@ function onMouseOut() {
 
 ### Eindresultaat
 
+Ik heb voor dit vak de principes van functional programming ook weer toegepast. En ik heb mijn code van het vak functional programming ook gebruikt om mijn data op te schonen. Daarna ben ik de bar chart gaan maken. 
+
 Dit is mijn uiteindelijke code voor frontend data:
 
 ```js
